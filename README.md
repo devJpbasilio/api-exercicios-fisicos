@@ -61,4 +61,12 @@ GRDB/Core Data no iOS, sqflite no Flutter, expo-sqlite no React Native).
 Tabela `exercises`: cada campo existe em `_en` e `_pt`
 (ex.: `name_en`/`name_pt`, `difficulty_en`/`difficulty_pt`).
 
+## Fotos e vídeos de demonstração
+2.013 exercícios têm vídeo real de demonstração do movimento (`video_demo_url` /
+`video_demo_embed`) e 950 têm vídeo explicativo (`video_explanation_url`).
+`image_demo` traz a foto do movimento (thumbnail oficial do YouTube) — use como
+imagem do card e abra o vídeo (ou embede com `video_demo_embed`) no detalhe.
+Quando `image_demo` for null, use `image_muscle`/`image_equipment` como fallback:
+`<img src={ex.image_demo ?? API + ex.image_muscle} />`
+
 Fonte dos dados: Functional Fitness Exercise Database v2.9 (uso pessoal).

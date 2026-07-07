@@ -61,7 +61,7 @@ app.get('/api/exercises', (req, res) => {
   const rows = db.prepare(
     `SELECT id, slug, name_pt, name_en, difficulty_pt, target_muscle_group_pt,
             primary_equipment_pt, body_region_pt, classification_pt,
-            image_muscle, image_equipment
+            image_demo, video_demo_url, image_muscle, image_equipment
      FROM exercises ${clause} ORDER BY name_pt LIMIT ? OFFSET ?`
   ).all(...params, limit, offset);
   res.json({ total, page, limit, pages: Math.ceil(total / limit), data: rows });
@@ -83,7 +83,7 @@ app.get('/api/random', (req, res) => {
   const { clause, params } = buildWhere(req.query);
   const rows = db.prepare(
     `SELECT id, slug, name_pt, name_en, difficulty_pt, target_muscle_group_pt,
-            primary_equipment_pt, image_muscle, image_equipment
+            primary_equipment_pt, image_demo, video_demo_url, image_muscle, image_equipment
      FROM exercises ${clause} ORDER BY RANDOM() LIMIT ?`
   ).all(...params, count);
   res.json({ count: rows.length, data: rows });
