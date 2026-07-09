@@ -5,9 +5,17 @@
  */
 const express = require('express');
 const path = require('path');
+const fs = require('fs');
+const os = require('os');
 const { DatabaseSync } = require('node:sqlite');
 
-const db = new DatabaseSync(path.join(__dirname, 'db', 'exercises.db'), { readOnly: true });
+// Copia o banco para um diretório gravável (necessário em hosts com
+// filesystem somente leitura, como Render/Railway) — o SQLite precisa de
+// escrita para locks/journal mesmo em consultas de leitura.
+const srcDb = path.join(__dirname, 'db', 'exercises.db');
+const runDb = path.join(os.tmpdir(), 'exercises-api.db');
+fs.copyFileSync(srcDb, runDb);
+const db = new DatabaseSync(runDb);
 const app = express();
 const PORT = process.env.PORT || 3000;
 
